@@ -1,0 +1,20 @@
+[DEFAULT]
+bantime = 2m
+findtime = 1m
+maxretry = 5
+banaction = ufw
+
+[sshd]
+enabled = true
+port = ssh
+logpath = %(sshd_log)s
+backend = %(sshd_backend)s
+
+[nginx-limit-req]
+enabled = true
+port = 80,443
+filter = nginx-limit-req
+logpath = /var/log/nginx/error.log
+maxretry = 5
+findtime = 30s
+bantime = 2m
